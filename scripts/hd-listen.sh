@@ -12,8 +12,8 @@ inf() { log "[*] $*"; }
 
 find_exe() {
   local cand
-  if [[ -n "${HAVOC_HD_EXE:-}" && -f "${HAVOC_HD_EXE}" ]]; then
-    printf '%s\n' "$HAVOC_HD_EXE"
+  if [[ -n "${HD_EXE:-}" && -f "${HD_EXE}" ]]; then
+    printf '%s\n' "$HD_EXE"
     return 0
   fi
   for cand in \
@@ -21,8 +21,9 @@ find_exe() {
     "$ROOT/bin/hd-op.exe" \
     "$ROOT/bin/HVNC Server.exe" \
     "$ROOT/bin/HVNCServer.exe" \
+    "${HOME}/github/hiddendesktop/bin/HVNC Server.exe" \
     "${HOME}/github/havoc-hiddendesktop/bin/HVNC Server.exe" \
-    "${HOME}/tools/havoc-hiddendesktop/bin/HVNC Server.exe" \
+    "${HOME}/tools/hiddendesktop/bin/HVNC Server.exe" \
     "${HOME}/tools/HiddenDesktop/bin/HVNC Server.exe"
   do
     if [[ -f "$cand" ]]; then
@@ -91,7 +92,7 @@ else
   err "missing HVNC Server.exe"
   err "  looked  $ROOT/bin/HVNC Server.exe"
   err "  looked  $ROOT/op/hd-op.exe"
-  err "build: make server    or set HAVOC_HD_EXE="
+  err "build: make server    or set HD_EXE="
   exit 1
 fi
 
