@@ -1,6 +1,6 @@
 # hiddendesktop
 
-Working **Havoc** port of [WKL-Sec/HiddenDesktop](https://github.com/WKL-Sec/HiddenDesktop) (HVNC / hidden WinStation desktop).
+Working **Maelstrom** port of [WKL-Sec/HiddenDesktop](https://github.com/WKL-Sec/HiddenDesktop) (HVNC / hidden WinStation desktop).
 
 The 2023 CS BOF is a good idea with a loader that **does not run on Havoc**. This tree is the lab-fixed operator kit: implant BOF + `hidden-desktop.py` + `HVNC Server.exe` (Wine on Kali).
 
@@ -8,13 +8,13 @@ The 2023 CS BOF is a good idea with a loader that **does not run on Havoc**. Thi
 
 Polish deep-dive: [`WRITEUP.md`](WRITEUP.md)
 
-## Why not stock HiddenDesktop on Havoc
+## Why not stock HiddenDesktop on Maelstrom
 
 | Broken piece | What happens | Fix in this repo |
 |---|---|---|
 | `ld -r` BOF (`go` + `BofMain` blob) | CoffeeLdr: `Symbol not found: BofMain` | One `.text`; PIC copied to `VirtualAlloc` then called |
 | `jmp` into PIC / run PIC from Coffee map | Demon process dies, no output | `VirtualAlloc` + `call` |
-| `BeaconInjectProcess` | Havoc `NtCreateThreadEx(NULL)` never starts the HVNC thread | `CreateThread` on a PIC copy |
+| `BeaconInjectProcess` | CoffeeLdr `NtCreateThreadEx(NULL)` never starts the HVNC thread | `CreateThread` on a PIC copy |
 | `ConnectNamedPipe` (CS job 40) | Thread blocks forever, never `connect()` | Skip pipe wait |
 | `rportfwd` | Teamserver `io.Copy` until EOF — no server→agent stream | **Direct TCP** implant → operator `IP:1337` |
 | Server pairs clients by **source IP only** | Second session from same host is dropped | Reconnect resets the slot |
@@ -88,7 +88,7 @@ Sanity check without GUI: `python3 scripts/hd-server.py --check`
 
    - `$HD_BIN`
    - `~/github/hiddendesktop/bin`
-   - `~/github/havoc-hiddendesktop/bin`
+   - `~/github/hiddendesktop/bin`
    - `~/tools/hiddendesktop/bin`
    - `~/tools/HiddenDesktop/bin`
 
@@ -111,7 +111,7 @@ hiddendesktop firefox
 hiddendesktop chrome
 ```
 
-Do **not** reload the Python script in the middle of a session (desktop name lives in process memory). Do **not** use Havoc `rportfwd` for this tool.
+Do **not** reload the Python script in the middle of a session (desktop name lives in process memory). Do **not** use stock `rportfwd` for this tool.
 
 ## Commands
 
@@ -132,6 +132,6 @@ Do **not** reload the Python script in the middle of a session (desktop name liv
 
 - Original CS HiddenDesktop: [WKL-Sec/HiddenDesktop](https://github.com/WKL-Sec/HiddenDesktop) (MIT)
 - TinyNuke / [Meltedd/HVNC](https://github.com/Meltedd/HVNC)
-- Havoc CoffeeLdr / Demon socket code
+- Maelstrom CoffeeLdr / Demon socket code
 
-Lab port and Havoc-specific fixes: **DonMorpheus**, 2026.
+Lab port and CoffeeLdr-specific fixes: **DonMorpheus**, 2026.
