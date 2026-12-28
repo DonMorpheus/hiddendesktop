@@ -2,7 +2,7 @@
 
 Working **Maelstrom** port of [WKL-Sec/HiddenDesktop](https://github.com/WKL-Sec/HiddenDesktop) (HVNC / hidden WinStation desktop).
 
-The 2023 CS BOF is a good idea with a loader that **does not run on Havoc**. This tree is the lab-fixed operator kit: implant BOF + `hidden-desktop.py` + `HVNC Server.exe` (Wine on Kali).
+The 2023 CS BOF is a good idea with a loader that **does not run on Havoc**. This tree is the lab-fixed operator kit: implant BOF + `hidden-desktop.py` + HVNC Server (Wine on Kali). Prebuilt `.o` / `HVNC Server.exe`: [Releases / objects](https://github.com/DonMorpheus/hiddendesktop/releases/tag/objects) (`SHA256SUMS`).
 
 **Authorized lab / red-team use only.**
 
