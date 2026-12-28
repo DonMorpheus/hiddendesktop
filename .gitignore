@@ -2,7 +2,7 @@
 **/*.zip
 client/launchers/*.o
 *.exe
-!bin/*.exe
-!bin/*.o
+bin/*.exe
+bin/*.o
 __pycache__/
 *.pyc
